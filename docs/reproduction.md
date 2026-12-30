@@ -27,3 +27,31 @@ The deterministic evaluator reads the frequency and substeps from the checkpoint
 For a confirmation curve, replay `checkpoint_update_000100.jld2`, `checkpoint_update_000200.jld2` and so on at 100-update intervals. Use the same replay command with a distinct output filename each time. Confirmation occurs at the second checkpoint of the first consecutive qualifying pair. Record its cumulative attempts, or report that confirmation was not reached. Evaluate the final policy independently of earlier confirmation.
 
 The short reward check in `examples/learning/evaluate_ant_shac_sapo.jl` uses sampled starts. Use `scripts/replay_ant.jl` for fixed-start scores. Numerical differences across systems can affect the trajectories.
+
+## Verification against the paper runs
+
+The release entry points were replayed against the frozen 2,000-update policies outside this repository. The fixed-start tables and checkpoint formats were compared with the corresponding frozen evaluation JSON files.
+
+| Task and seed | Checkpoint | Perturbed starts passed | Agreement |
+|---|---:|---:|---|
+| Ant 1101 | update 2,000 | 10/10 | all 11 starts matched in steps, displacement, reward, termination and pass flag |
+| Hopper 1101 | update 2,000 | 8/10 | all 11 starts matched in steps, displacement, termination and pass flag |
+| Walker2D 1101 | update 2,000 | 10/10 | all 11 starts matched in steps, displacement, termination and pass flag |
+
+For these checks, use the release checkout and the corresponding trusted checkpoint from the experiment archive.
+
+    # Ant
+    julia --startup-file=no --threads=4 --project=examples scripts/replay_ant.jl \\
+        /path/to/ant/final.jld2 /tmp/ant_replay.csv
+
+    # Hopper
+    julia --startup-file=no --threads=1 --project=examples examples/learning/hopper_shac.jl eval \\
+        --checkpoint /path/to/hopper/policy_final.jls \\
+        --starts configs/hopper_starts.csv --output /tmp/hopper_eval.json
+
+    # Walker2D
+    julia --startup-file=no --threads=1 --project=examples examples/learning/walker_shac.jl eval \\
+        --checkpoint /path/to/walker/policy_final.jls \\
+        --starts configs/walker_starts.csv --output /tmp/walker_eval.json
+
+The released repository does not contain the paper checkpoints or private experiment logs. Consequently, this verifies the released simulator, trainers, serialization and replay paths against archived policies, while a new 2,000-update training run remains a separate stochastic reproduction. A one-update training, save, reload and short replay test is available through scripts/smoke_test.jl.
