@@ -1,0 +1,30 @@
+# Keep the root and example locks. Pkg.test resolves a test environment.
+/test/Manifest.toml
+.CondaPkg/
+.julia/
+*.cov
+*.mem
+*.internal
+
+# Experiment outputs
+results/
+output/
+wandb/
+tmp/
+checkpoints/
+logs/
+*.jls
+*.jld2
+*.bson
+*.ckpt
+*.log
+*.zip
+*.tar.gz
+
+# Local settings and credentials
+.env*
+*.pem
+*.key
+.DS_Store
+.vscode/
+.idea/

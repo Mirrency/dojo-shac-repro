@@ -1,0 +1,16 @@
+Dojo + SHAC Reproduction Code
+Research integration, training and evaluation code by 刘轩玮, 2026.
+
+This repository includes source, tests and tile textures from Dojo.jl
+(https://github.com/dojo-sim/Dojo.jl, be7b5183965e2408a176c162b2d08bf9a810de5e).
+The upstream MIT notice and the notice for the research additions are in LICENSE.
+
+The Julia training implementation follows SHAC and uses Mineral as a reference
+for training conventions. LICENSES/Mineral-MIT.txt preserves Mineral's top-level
+MIT notice. That notice does not apply to files carrying separate NVIDIA terms.
+No Mineral, Rewarped, DiffRL or DFlex source distribution is bundled here.
+
+The optional nine-link Ant adapter uses numerical parameters from a model
+based on Gym Ant. See LICENSES/Gym-Ant-MIT.txt for the original attribution.
+The native task models are installed separately with DojoEnvironments.
+Dependencies retain their own licenses. See docs/release_audit.md.

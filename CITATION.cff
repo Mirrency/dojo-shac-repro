@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Dojo + SHAC Reproduction Code"
+type: software
+message: "Please cite this software and the Dojo and SHAC papers when using these experiments."
+authors:
+  - family-names: "刘"
+    given-names: "轩玮"
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/Mirrency/dojo-shac-repro"
