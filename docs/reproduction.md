@@ -55,3 +55,17 @@ For these checks, use the release checkout and the corresponding trusted checkpo
         --starts configs/walker_starts.csv --output /tmp/walker_eval.json
 
 The released repository does not contain the paper checkpoints or private experiment logs. Consequently, this verifies the released simulator, trainers, serialization and replay paths against archived policies, while a new 2,000-update training run remains a separate stochastic reproduction. A one-update training, save, reload and short replay test is available through scripts/smoke_test.jl.
+
+## End-to-end public-checkout run
+
+On 2026-12-31, one fresh-clone run for each task was trained from update 0 using the commands above. The machine used Julia 1.9.4 on Linux with one main Julia thread. The Walker2D training process used eight Julia threads for physics collection, as recommended by its entry point. The fixed-start evaluation used the same eleven rows in this repository.
+
+| Task | Updates | Attempted interactions | Valid interactions | Numerical failures | Training time | Perturbed starts passed |
+|---|---:|---:|---:|---:|---:|---:|
+| Ant, seed 1101 | 2,000 | 127,898 | 127,878 | 20 | 6,950 s | 10/10 |
+| Hopper, seed 1101 | 2,000 | 127,998 | 127,997 | 1 | 6,337 s | 8/10 |
+| Walker2D, seed 1101 | 2,000 | 124,028 | 122,927 | 1,101 | 13,024 s | 10/10 |
+
+The Ant and Hopper outcomes matched the archived paper evaluations for all eleven starts in pass flag, step count, displacement and termination reason. The Walker2D outcome matched the archived evaluation on the same core fields. The new runs used the public repository and did not use archived weights.
+
+These are single-seed end-to-end checks, so they verify the public training path and the reported success criterion without estimating seed-to-seed variance. The numerical-failure counts are reported because a forward solve can be rejected while the training loop continues. They should not be conflated with accepted agent steps.
